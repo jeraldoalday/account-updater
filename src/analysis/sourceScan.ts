@@ -24,6 +24,7 @@ const EXCLUDED_DIRS = new Set([
   "__pycache__",
   ".pytest_cache",
   ".mypy_cache",
+  ".ruff_cache", // ruff's own lint cache, not first-party source
   ".tox", // per-environment copies of installed packages, not first-party source
   ".eggs", // downloaded egg source for build-time dependencies
   "coverage",

@@ -54,6 +54,10 @@ work landed. Everything after that release is written as it lands.
   have its unplugged/cached dependencies or bundled release script
   counted as first-party JavaScript, inflating its size and occasionally
   its primary-language verdict.
+- The source scan now excludes the `.ruff_cache` directory, the same way
+  `.mypy_cache`/`.pytest_cache` already are - previously a Python repo's
+  ruff lint cache could be counted as first-party source, inflating its
+  size.
 
 ### Changed
 

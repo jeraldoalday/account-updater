@@ -44,6 +44,18 @@ describe("scanSource", () => {
     expect(result.totalLines).toBe(3);
   });
 
+  it("excludes the .ruff_cache directory from the scan", async () => {
+    await writeFile(join(dir, "main.py"), "a\nb\nc\n");
+
+    await mkdir(join(dir, ".ruff_cache", "content"), { recursive: true });
+    await writeFile(join(dir, ".ruff_cache", "content", "cache.py"), "x\ny\n");
+
+    const result = await scanSource(dir);
+
+    expect(result.totalFiles).toBe(1);
+    expect(result.totalLines).toBe(3);
+  });
+
   it("excludes the .yarn directory from the scan", async () => {
     await writeFile(join(dir, "app.ts"), "a\nb\nc\n");
 
