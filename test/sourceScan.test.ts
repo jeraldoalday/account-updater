@@ -56,6 +56,26 @@ describe("scanSource", () => {
     expect(result.totalLines).toBe(3);
   });
 
+  it("excludes .nyc_output and htmlcov coverage report directories from the scan", async () => {
+    await writeFile(join(dir, "app.ts"), "a\nb\nc\n");
+
+    // `nyc instrument` writes instrumented *.js copies here, not just the
+    // usual per-file JSON coverage data - a real source-extension file, not
+    // a hypothetical one.
+    await mkdir(join(dir, ".nyc_output", "instrument"), { recursive: true });
+    await writeFile(join(dir, ".nyc_output", "instrument", "app.js"), "x\ny\n");
+
+    // coverage.py's HTML report bundles its own viewer script alongside the
+    // generated pages.
+    await mkdir(join(dir, "htmlcov"), { recursive: true });
+    await writeFile(join(dir, "htmlcov", "coverage_html.js"), "x\ny\nz\n");
+
+    const result = await scanSource(dir);
+
+    expect(result.totalFiles).toBe(1);
+    expect(result.totalLines).toBe(3);
+  });
+
   it("excludes the .yarn directory from the scan", async () => {
     await writeFile(join(dir, "app.ts"), "a\nb\nc\n");
 

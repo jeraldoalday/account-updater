@@ -28,6 +28,8 @@ const EXCLUDED_DIRS = new Set([
   ".tox", // per-environment copies of installed packages, not first-party source
   ".eggs", // downloaded egg source for build-time dependencies
   "coverage",
+  ".nyc_output", // nyc/Istanbul's raw per-file coverage data, not first-party source
+  "htmlcov", // coverage.py's default HTML report output directory
   ".turbo",
   ".cache",
   "bin",
