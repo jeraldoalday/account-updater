@@ -56,6 +56,21 @@ describe("scanSource", () => {
     expect(result.totalLines).toBe(3);
   });
 
+  it("excludes the .svelte-kit and .parcel-cache build directories from the scan", async () => {
+    await writeFile(join(dir, "app.ts"), "a\nb\nc\n");
+
+    await mkdir(join(dir, ".svelte-kit", "output"), { recursive: true });
+    await writeFile(join(dir, ".svelte-kit", "output", "server.js"), "x\ny\n");
+
+    await mkdir(join(dir, ".parcel-cache"), { recursive: true });
+    await writeFile(join(dir, ".parcel-cache", "chunk.js"), "x\ny\nz\n");
+
+    const result = await scanSource(dir);
+
+    expect(result.totalFiles).toBe(1);
+    expect(result.totalLines).toBe(3);
+  });
+
   it("excludes .nyc_output and htmlcov coverage report directories from the scan", async () => {
     await writeFile(join(dir, "app.ts"), "a\nb\nc\n");
 

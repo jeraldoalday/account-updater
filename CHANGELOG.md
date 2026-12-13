@@ -58,6 +58,10 @@ work landed. Everything after that release is written as it lands.
   `.mypy_cache`/`.pytest_cache` already are - previously a Python repo's
   ruff lint cache could be counted as first-party source, inflating its
   size.
+- The source scan now excludes the `.svelte-kit` and `.parcel-cache`
+  directories, the same way `.next`/`.nuxt` already are - previously a
+  SvelteKit or Parcel repo's generated output and transpiled module cache
+  could be counted as first-party JavaScript, inflating its size.
 
 ### Changed
 

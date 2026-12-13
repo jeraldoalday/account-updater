@@ -15,6 +15,8 @@ const EXCLUDED_DIRS = new Set([
   "out",
   ".next",
   ".nuxt",
+  ".svelte-kit", // SvelteKit's generated build output, not first-party source
+  ".parcel-cache", // Parcel's transpiled module cache, not first-party source
   "target", // Rust/Go build output
   "vendor",
   ".yarn", // Yarn Berry's cache/unplugged/releases - vendored or bundled, not first-party source
